@@ -1,375 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday My Love</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      overflow: hidden;
-      background: radial-gradient(circle at top, #ffdde8, #ffe9f2, #ffd1dc, #17001f);
-    }
-    .font-love { font-family: 'Pacifico', cursive; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jannat ❤️</title>
 
-    .heart {
-      position: fixed;
-      bottom: -40px;
-      color: rgba(255, 70, 130, 0.8);
-      animation: floatHeart linear infinite;
-      z-index: 1;
-      pointer-events: none;
-    }
-    @keyframes floatHeart {
-      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
-      15% { opacity: 1; }
-      100% { transform: translateY(-115vh) rotate(360deg) scale(1.8); opacity: 0; }
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    .sparkle {
-      position: fixed;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: white;
-      box-shadow: 0 0 15px white;
-      animation: sparkle 2s infinite ease-in-out;
-      z-index: 2;
-      pointer-events: none;
-    }
-    @keyframes sparkle {
-      0%, 100% { transform: scale(0); opacity: 0; }
-      50% { transform: scale(1.3); opacity: 1; }
-    }
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #fff;
+}
 
-    .step {
-      display: none;
-      animation: popIn .8s ease forwards;
-    }
-    .step.active { display: block; }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(35px) scale(.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+.card {
+    width: 90%;
+    max-width: 600px;
+    min-height: 500px;
+    padding: 35px 25px;
+    margin: 30px 0;
+    text-align: center;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+}
 
-    .glass {
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 25px 60px rgba(121, 0, 65, 0.28);
-    }
+.step {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
 
-    .gift-box {
-      width: 150px;
-      height: 115px;
-      background: linear-gradient(135deg, #ff3f8f, #ff8fb8);
-      border-radius: 18px;
-      position: relative;
-      margin: 0 auto;
-      animation: bounceGift 1.5s infinite;
-      cursor: pointer;
-      box-shadow: 0 20px 45px rgba(255, 45, 130, .45);
-    }
-    .gift-box::before {
-      content: '';
-      position: absolute;
-      width: 28px;
-      height: 115px;
-      background: #fff4b8;
-      left: 61px;
-      top: 0;
-    }
-    .gift-box::after {
-      content: '';
-      position: absolute;
-      width: 170px;
-      height: 28px;
-      background: #fff4b8;
-      left: -10px;
-      top: 42px;
-    }
-    .gift-lid {
-      width: 175px;
-      height: 38px;
-      background: linear-gradient(135deg, #ff1f7a, #ff72aa);
-      border-radius: 16px;
-      position: absolute;
-      top: -35px;
-      left: -12px;
-      transition: .5s ease;
-    }
-    .gift-box.open .gift-lid {
-      transform: rotate(-25deg) translate(-35px, -45px);
-    }
-    @keyframes bounceGift {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
+.step.active {
+    display: block;
+}
 
-    .balloon {
-      position: absolute;
-      width: 60px;
-      height: 78px;
-      border-radius: 50% 50% 45% 45%;
-      animation: balloonFloat 4s ease-in-out infinite;
-      z-index: 0;
-    }
-    .balloon::after {
-      content: '';
-      position: absolute;
-      width: 2px;
-      height: 90px;
-      background: rgba(255,255,255,.6);
-      left: 50%;
-      top: 76px;
-    }
-    @keyframes balloonFloat {
-      0%,100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-28px) rotate(4deg); }
-    }
+h1 {
+    font-size: 2.2rem;
+    margin: 20px 0;
+    color: #fff;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.2);
+}
 
-    .typing {
-      border-right: 3px solid #ff2e83;
-      white-space: nowrap;
-      overflow: hidden;
-      animation: typing 3.5s steps(40), blink .7s infinite;
-    }
-    @keyframes typing { from { width: 0; } to { width: 100%; } }
-    @keyframes blink { 50% { border-color: transparent; } }
+h2 {
+    font-size: 1.7rem;
+    margin: 20px 0;
+}
 
-    .cake {
-      position: relative;
-      width: 210px;
-      height: 135px;
-      margin: 0 auto;
-    }
-    .cake-base {
-      position: absolute;
-      bottom: 0;
-      width: 210px;
-      height: 85px;
-      background: linear-gradient(180deg, #ff78ad, #ff2f86);
-      border-radius: 18px 18px 28px 28px;
-      box-shadow: 0 18px 35px rgba(255, 47, 134, .38);
-    }
-    .cake-top {
-      position: absolute;
-      bottom: 70px;
-      width: 210px;
-      height: 40px;
-      background: #fff7fb;
-      border-radius: 50%;
-    }
-    .candle {
-      position: absolute;
-      bottom: 105px;
-      left: 96px;
-      width: 18px;
-      height: 45px;
-      background: repeating-linear-gradient(45deg, #fff, #fff 6px, #ff4d94 6px, #ff4d94 12px);
-      border-radius: 8px;
-    }
-    .flame {
-      position: absolute;
-      bottom: 146px;
-      left: 95px;
-      width: 20px;
-      height: 30px;
-      background: radial-gradient(circle, #fff7a1 20%, #ffb300 60%, #ff4d00 100%);
-      border-radius: 50% 50% 50% 50%;
-      animation: flame .25s infinite alternate;
-      transform-origin: bottom;
-    }
-    @keyframes flame {
-      from { transform: scale(1) rotate(-3deg); }
-      to { transform: scale(1.15) rotate(3deg); }
-    }
+p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 15px 0;
+}
 
-    .confetti {
-      position: fixed;
-      top: -20px;
-      width: 10px;
-      height: 16px;
-      animation: confettiFall 3s linear forwards;
-      z-index: 40;
-    }
-    @keyframes confettiFall {
-      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-    }
+button {
+    border: none;
+    padding: 13px 25px;
+    margin-top: 20px;
+    border-radius: 30px;
+    background: #ff4f81;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
 
-    .shake { animation: shake .45s ease; }
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
-  </style>
+button:hover {
+    transform: scale(1.07);
+    background: #ff2867;
+}
+
+.small {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+#heartGame {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin-top: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.18);
+    overflow: hidden;
+}
+
+#catchHeart {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.5s;
+    margin: 25px;
+}
+
+.gift.open {
+    transform: rotate(15deg) scale(1.3);
+}
+
+.hidden {
+    display: none;
+}
+
+.cake {
+    font-size: 100px;
+    margin: 20px;
+}
+
+#flame {
+    display: inline-block;
+    cursor: pointer;
+    font-size: 35px;
+    animation: flicker 0.5s infinite alternate;
+}
+
+.final-message {
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.final-message p {
+    margin-bottom: 15px;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 35px;
+    animation: floatUp 12s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp 9s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: fixed;
+    font-size: 15px;
+    animation: sparkle 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes flicker {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+@media(max-width: 480px) {
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    .card { padding: 25px 18px; }
+}
+</style>
 </head>
-<body class="min-h-screen flex items-center justify-center px-4 text-black relative">
-  <div class="balloon bg-pink-400 left-8 top-20"></div>
-  <div class="balloon bg-purple-400 right-10 top-28" style="animation-delay:1s"></div>
-  <div class="balloon bg-yellow-300 left-1/4 bottom-16" style="animation-delay:2s"></div>
-  <div class="balloon bg-red-400 right-1/4 bottom-20" style="animation-delay:.5s"></div>
 
-  <main class="relative z-10 w-full max-w-3xl">
-    <div class="glass rounded-[2rem] p-6 sm:p-10 text-center min-h-[560px] flex items-center justify-center">
-      <section class="step active w-full" data-step="0">
-        <p class="uppercase tracking-[.35em] text-sm text-black mb-4">A tiny surprise for you</p>
-        <h1 class="font-love text-5xl sm:text-7xl text-black drop-shadow-lg mb-6">Hey Beautiful</h1>
-        <p class="text-lg sm:text-xl text-black/90 max-w-xl mx-auto mb-8">Today is not just another day. It is the day my favorite person came into this world.</p>
-        <button onclick="nextStep()" class="bg-white text-pink-600 px-8 py-4 rounded-full font-bold shadow-xl hover:scale-105 active:scale-95 transition">Open Your Surprise 💝</button>
-      </section>
+<body>
 
-      <section class="step w-full" data-step="1">
-        <h2 class="font-love text-4xl sm:text-6xl mb-5">First, catch my heart</h2>
-        <p class="mb-6 text-black/90">Click the floating heart 5 times to unlock your birthday wish.</p>
-        <div class="relative h-72 rounded-3xl bg-white/15 overflow-hidden border border-white/20" id="heartGame">
-          <button id="catchHeart" class="absolute text-5xl hover:scale-125 transition">💖</button>
-          <div class="absolute left-4 top-4 bg-white/25 px-4 py-2 rounded-full">Caught: <span id="score">0</span>/5</div>
+<div class="card">
+
+    <!-- STEP 1 -->
+    <section class="step active" id="step0">
+        <p class="small">A LITTLE SURPRISE FOR YOU</p>
+        <h1>Hey Jannat! ❤️</h1>
+        <p>
+            Today is not just another day.
+            It's the day my favorite person named Jannat
+            came into this world.
+        </p>
+        <p>Are you ready for your little surprise? 🥺</p>
+        <button onclick="nextStep()">Open Your Surprise 💝</button>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="step1">
+        <h1>First, catch my heart ❤️</h1>
+        <p>
+            Before you get your birthday surprise,
+            I have a little challenge for you!
+        </p>
+        <p>Catch 5 hearts to continue!</p>
+
+        <h2>Hearts caught: <span id="score">0</span>/5</h2>
+
+        <div id="heartGame">
+            <span id="catchHeart">❤️</span>
         </div>
-      </section>
+    </section>
 
-      <section class="step w-full" data-step="2">
-        <h2 class="font-love text-4xl sm:text-6xl mb-7 text-transform: uppercase;">A Gift For You</h2>
-        <p class="mb-10 text-black/90 ">Tap the gift box gently.</p>
-        <div class="gift-box" onclick="openGift(this)">
-          <div class="gift-lid"></div>
+    <!-- STEP 3 -->
+    <section class="step" id="step2">
+        <h1>A Little Gift For You 🎁</h1>
+        <p>Tap the gift box gently.</p>
+
+        <div class="gift" id="giftBox" onclick="openGift()">🎁</div>
+
+        <p id="giftMessage" class="hidden">
+            Inside this gift is my love, my prayers,
+            and a whole lot of happiness for you.
+            Because you deserve all the beautiful things
+            in this world. 🥺❤️
+        </p>
+
+        <button id="giftNext" class="hidden" onclick="nextStep()">
+            Continue ✨
+        </button>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" id="step3">
+        <h1>Make A Wish, Jannat! 🕯️</h1>
+
+        <div class="cake">
+            🎂
+            <div id="flame" onclick="blowCandle()">🔥</div>
         </div>
-        <p id="giftMessage" class="hidden mt-10 text-2xl font-semibold text-black">Inside this gift is my love, my prayers, and my forever smile for you. 🥺❤️</p>
-      </section>
 
-      <section class="step w-full" data-step="3">
-        
-        <div class="cake mb-8">
-          <div class="flame" id="flame"></div>
-          <div class="candle"></div>
-          <div class="cake-top"></div>
-          <div class="cake-base"></div>
+        <p>
+            Close your eyes, make a beautiful wish,
+            and get ready to welcome another wonderful
+            year of your life.
+        </p>
+
+        <p>Click the candle flame to blow it out. ✨</p>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" id="step4">
+        <h1>Happy Birthday Jannat! ❤️</h1>
+
+        <div class="final-message">
+            <p>
+                On your special day, I just want to say that
+                you are one of the most beautiful blessings
+                in my life. Your smile makes my world softer,
+                your presence makes my heart peaceful,
+                and your love makes every day feel special.
+            </p>
+
+            <p>
+                May Allah bless you with endless happiness,
+                good health, success, and peace.
+                May every dream in your heart come true.
+                I'm genuinely lucky to have you as a sister. ❤️
+            </p>
+
+            <p>
+                It's amazing how two strangers can meet online
+                and build such a lovely sibling bond.
+                Even though we haven't met in person,
+                I'm truly happy our paths crossed.
+            </p>
+
+            <p>
+                You're just two days younger than me,
+                so don't forget to give your two-days-older
+                brother some respect! 😂❤️
+            </p>
+
+            <p>
+                Keep smiling, keep shining, and never stop
+                being the wonderful Jannat you are.
+                No matter how far apart we are,
+                I hope our bond always stays beautiful.
+            </p>
+
+            <p>
+                Happy Birthday once again, Jannat! 🥹💗
+            </p>
+
+            <p>
+                With lots of love,<br>
+                <b>Your two-days-older brother! 🫶🏻</b>
+            </p>
         </div>
-        <p class="mb-6 text-black/90">Click the candle flame to blow it out.</p>
-        <button onclick="blowCandle()" class="bg-pink-600 hover:bg-pink-700 text-black px-8 py-4 rounded-full font-bold shadow-xl transition">Blow Candle 🕯️</button>
-      </section>
 
-      <section class="step w-full" data-step="4">
-        <p class="uppercase tracking-[.35em] text-sm text-pink-100 mb-4">Final Message</p>
-        <h2 class="font-love text-5xl sm:text-7xl mb-6">Happy Birthday My Love 🎂</h2>
-        <div class="max-w-2xl mx-auto text-left bg-white/20 rounded-3xl p-6 border border-white/25">
-          <p class="text-lg leading-8 text-black/95">
-            On your special day, I just want to say that you are one of the most beautiful blessings in my life. Your smile makes my world softer, your presence makes my heart peaceful, and your love makes every day feel special.
-          </p>
-          <p class="text-lg leading-8 text-black/95 mt-4">
-            May Allah bless you with endless happiness, health, success, love, and every dream your heart silently prays for. I am so lucky to have you. ❤️
-          </p>
-        </div>
-        <button onclick="restartWish()" class="mt-8 bg-white text-pink-600 px-8 py-4 rounded-full font-bold shadow-xl hover:scale-105 active:scale-95 transition">Replay Magic ✨</button>
-      </section>
-    </div>
-  </main>
+        <button onclick="restartWish()">Replay Surprise 💖</button>
+    </section>
 
-  <script>
-    let currentStep = 0;
-    let score = 0;
-    const steps = document.querySelectorAll('.step');
-    const catchHeart = document.getElementById('catchHeart');
-    const heartGame = document.getElementById('heartGame');
-    const scoreEl = document.getElementById('score');
+</div>
 
-    function showStep(index) {
-      steps.forEach(step => step.classList.remove('active'));
-      steps[index].classList.add('active');
-      currentStep = index;
-      if (index === 1) moveHeart();
-      if (index === 4) launchConfetti();
-    }
+<script>
+let currentStep = 0;
+let score = 0;
+let giftOpened = false;
+let candleBlown = false;
 
-    function nextStep() {
-      showStep(currentStep + 1);
-    }
+const steps = document.querySelectorAll('.step');
+const catchHeart = document.getElementById('catchHeart');
+const heartGame = document.getElementById('heartGame');
+const scoreEl = document.getElementById('score');
 
-    function createFloatingHearts() {
-      setInterval(() => {
-        const heart = document.createElement('div');
-        heart.className = 'heart';
-        heart.innerHTML = ['❤️','💖','💕','💗','💘'][Math.floor(Math.random() * 5)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.fontSize = (18 + Math.random() * 28) + 'px';
-        heart.style.animationDuration = (4 + Math.random() * 4) + 's';
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 8000);
-      }, 350);
-    }
+function showStep(index) {
+    steps.forEach(step => step.classList.remove('active'));
 
-    function createSparkles() {
-      for (let i = 0; i < 35; i++) {
-        const sp = document.createElement('div');
-        sp.className = 'sparkle';
-        sp.style.left = Math.random() * 100 + 'vw';
-        sp.style.top = Math.random() * 100 + 'vh';
-        sp.style.animationDelay = Math.random() * 3 + 's';
-        document.body.appendChild(sp);
-      }
-    }
+    currentStep = index;
+    steps[index].classList.add('active');
 
-    function moveHeart() {
-      const maxX = heartGame.clientWidth - 70;
-      const maxY = heartGame.clientHeight - 70;
-      catchHeart.style.left = Math.random() * maxX + 'px';
-      catchHeart.style.top = Math.random() * maxY + 'px';
-    }
-
-    catchHeart.addEventListener('click', () => {
-      score++;
-      scoreEl.textContent = score;
-      catchHeart.classList.add('shake');
-      setTimeout(() => catchHeart.classList.remove('shake'), 450);
-      if (score >= 5) {
-        setTimeout(() => showStep(2), 500);
-      } else {
+    if (index === 1) {
         moveHeart();
-      }
-    });
-
-    function openGift(box) {
-      box.classList.add('open');
-      document.getElementById('giftMessage').classList.remove('hidden');
-      launchConfetti(50);
-      setTimeout(() => showStep(3), 2500);
     }
 
-    function blowCandle() {
-      document.getElementById('flame').style.display = 'none';
-      launchConfetti(120);
-      setTimeout(() => showStep(4), 1200);
+    if (index === 4) {
+        launchConfetti(120);
     }
+}
 
-    function launchConfetti(amount = 100) {
-      const colors = ['#ff4d94', '#fff176', '#7c4dff', '#00e5ff', '#ffffff', '#ff1744'];
-      for (let i = 0; i < amount; i++) {
-        const c = document.createElement('div');
-        c.className = 'confetti';
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.background = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDelay = Math.random() * 1.2 + 's';
-        c.style.animationDuration = (2 + Math.random() * 2.5) + 's';
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 4500);
-      }
+function nextStep() {
+    if (currentStep < 4) {
+        showStep(currentStep + 1);
     }
+}
 
-    function restartWish() {
-      score = 0;
-      scoreEl.textContent = '0';
-      document.getElementById('flame').style.display = 'block';
-      document.getElementById('giftMessage').classList.add('hidden');
-      document.querySelector('.gift-box').classList.remove('open');
-      showStep(0);
+function moveHeart() {
+    const maxX = heartGame.clientWidth - 50;
+    const maxY = heartGame.clientHeight - 50;
+
+    catchHeart.style.left = Math.random() * maxX + 'px';
+    catchHeart.style.top = Math.random() * maxY + 'px';
+}
+
+catchHeart.addEventListener('click', function() {
+    score++;
+    scoreEl.textContent = score;
+
+    if (score >= 5) {
+        catchHeart.style.display = 'none';
+        setTimeout(() => {
+            showStep(2);
+        }, 700);
+    } else {
+        moveHeart();
     }
+});
 
-    createFloatingHearts();
-    createSparkles();
-  </script>
+function openGift() {
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    const box = document.getElementById('giftBox');
+    box.classList.add('open');
+    box.textContent = '💝';
+
+    document.getElementById('giftMessage').classList.remove('hidden');
+
+    setTimeout(() => {
+        document.getElementById('giftNext').classList.remove('hidden');
+    }, 1200);
+}
+
+function blowCandle() {
+    if (candleBlown) return;
+
+    candleBlown = true;
+    document.getElementById('flame').style.display = 'none';
+
+    launchConfetti(120);
+
+    setTimeout(() => {
+        showStep(4);
+    }, 1500);
+}
+
+function launchConfetti(amount = 100) {
+    const symbols = ['🎉', '✨', '💖', '💕', '🌸'];
+
+    for (let i = 0; i < amount; i++) {
+        const item = document.createElement('div');
+
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.position = 'fixed';
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.top = '-30px';
+        item.style.fontSize = (15 + Math.random() * 20) + 'px';
+        item.style.zIndex = '10';
+        item.style.pointerEvents = 'none';
+        item.style.transition = (3 + Math.random() * 3) + 's linear';
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+            item.style.top = '110vh';
+            item.style.transform = 'rotate(720deg)';
+        }, 50);
+
+        setTimeout(() => item.remove(), 6500);
+    }
+}
+
+function createFloatingHearts() {
+    setInterval(() => {
+        const heart = document.createElement('div');
+
+        heart.className = 'heart';
+        heart.textContent = ['❤️', '💗', '💕', '💖'][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (7 + Math.random() * 5) + 's';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 12000);
+    }, 1000);
+}
+
+function createBalloons() {
+    setInterval(() => {
+        const balloon = document.createElement('div');
+
+        balloon.className = 'balloon';
+        balloon.textContent = ['🎈', '🎈', '💗'][Math.floor(Math.random() * 3)];
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.animationDuration = (9 + Math.random() * 5) + 's';
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 14000);
+    }, 1800);
+}
+
+function createSparkles() {
+    setInterval(() => {
+        const sparkle = document.createElement('div');
+
+        sparkle.className = 'sparkle';
+        sparkle.textContent = '✨';
+        sparkle.style.left = Math.random() * 100 + 'vw';
+        sparkle.style.top = Math.random() * 100 + 'vh';
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 2000);
+    }, 500);
+}
+
+function restartWish() {
+    score = 0;
+    giftOpened = false;
+    candleBlown = false;
+
+    scoreEl.textContent = '0';
+
+    catchHeart.style.display = 'block';
+
+    document.getElementById('giftBox').classList.remove('open');
+    document.getElementById('giftBox').textContent = '🎁';
+
+    document.getElementById('giftMessage').classList.add('hidden');
+    document.getElementById('giftNext').classList.add('hidden');
+
+    document.getElementById('flame').style.display = 'inline-block';
+
+    showStep(0);
+}
+
+createFloatingHearts();
+createBalloons();
+createSparkles();
+</script>
+
 </body>
 </html>
